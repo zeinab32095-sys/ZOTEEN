@@ -18,6 +18,14 @@ button.sel,.go{background:var(--hot);color:#0b3b3c}
 #shot{width:68px;height:68px;flex:none;border:6px solid var(--sun);background:var(--hot)}
 article{margin:0 0 16px;animation:in .3s}nav{display:flex;justify-content:space-around;padding:8px}
 .msg{background:var(--card);border-radius:16px;padding:8px 12px;margin:6px 0;overflow-wrap:anywhere}
+
+/* Creator hub: uses the existing ZOTEEN colours and layout. */
+.creator-card{background:var(--card);border-radius:20px;padding:12px;margin:0 0 14px;overflow:hidden}
+.creator-card h3{margin:0 0 4px;font:600 15px Unbounded,sans-serif}
+.creator-card p{margin:5px 0 10px;font-size:14px}
+.creator-links{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.creator-links a{display:inline-block;padding:8px 12px;border-radius:99px;background:var(--bg);color:var(--ink);text-decoration:none;font-size:13px}
+.creator-note{font-size:12px;opacity:.8}
 </style>
 <header><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#ff6fae"/><path d="M17 4c1 6 9 9 9 15a10 10 0 01-20 0c0-4 2-6 4-8 0 3 1 4 3 5-1-5 1-9 4-12z" fill="#ffe89a"/><circle cx="16" cy="21" r="4.5" fill="#14a3a1"/></svg>ZOTEEN<span id="streak">🔥 0</span></header>
 <div id="acct" class="row" hidden style="padding:0 12px;flex:none"><small id="who" style="flex:1;overflow:hidden;text-overflow:ellipsis"></small><button id="out">Sign out</button></div>
@@ -30,11 +38,53 @@ article{margin:0 0 16px;animation:in .3s}nav{display:flex;justify-content:space-
 <div class="row"><input id="txt" placeholder="Type text, then tap the photo"><label class="b">Upload<input id="file" type="file" accept="image/*,video/*" hidden></label></div>
 <div id="review"></div>
 </section>
-<section id="feed"></section><section id="stories"></section>
+<section id="feed"></section><section id="stories"></section><section id="creators">
+  <h2 style="font:600 17px Unbounded,sans-serif">Creator fanpages</h2>
+  <p style="font-size:13px;margin-top:-4px">Fan-made pages sharing links to public creator content. These pages are not run by the creators.</p>
+  <article class="creator-card">
+    <h3>Elli Belle Fanpage</h3>
+    <p>@lifewith.ellibelle · lifestyle videos</p>
+    <div class="creator-links">
+      <a href="https://www.tiktok.com/@lifewith.ellibelle" target="_blank" rel="noopener noreferrer">Original TikTok</a>
+      <a href="https://www.tiktok.com/@whoisellibelle" target="_blank" rel="noopener noreferrer">@whoisellibelle</a>
+    </div>
+  </article>
+  <article class="creator-card">
+    <h3>Emma &amp; Georgia Fanpage</h3>
+    <p>@Emma_and_Georgia · Emma and Georgia's videos</p>
+    <div class="creator-links">
+      <a href="https://www.youtube.com/channel/UCz4yHVUr-h86dhA5nfq4HiQ" target="_blank" rel="noopener noreferrer">Original YouTube channel</a>
+    </div>
+  </article>
+  <h2 style="font:600 17px Unbounded,sans-serif">Squishy creators</h2>
+  <article class="creator-card">
+    <h3>FuFu Squishy Fanpage</h3>
+    <p>Squishy creations and ASMR</p>
+    <div class="creator-links">
+      <a href="https://www.youtube.com/@fufusquishy_blindbag" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a href="https://www.tiktok.com/@fufusquishy" target="_blank" rel="noopener noreferrer">TikTok</a>
+    </div>
+  </article>
+  <article class="creator-card">
+    <h3>Doctor Squish Fanpage</h3>
+    <p>Squishy hauls and squishy creations</p>
+    <div class="creator-links">
+      <a href="https://www.youtube.com/@DoctorSquish" target="_blank" rel="noopener noreferrer">YouTube</a>
+    </div>
+  </article>
+  <article class="creator-card">
+    <h3>Infamous Butterfly Fanpage</h3>
+    <p>Squishmallow content</p>
+    <div class="creator-links">
+      <a href="https://linktr.ee/theinfamousbutterfly" target="_blank" rel="noopener noreferrer">Creator links</a>
+    </div>
+  </article>
+  <p class="creator-note">Videos are opened from their original platforms, not copied or re-uploaded. Individual video embeds can be added after the exact video links are checked.</p>
+</section>
 <section id="live"><p id="lstat">Connecting…</p><video id="lv" class="media" autoplay playsinline controls hidden></video><div class="row"><button class="go" id="golive">Go live</button><button id="watch" hidden>Watch</button><button id="stoplive" hidden>Stop</button><button id="heart">💖</button></div><div id="lchat"></div><div class="row"><input id="lsay" placeholder="Comment" style="flex:1"><button id="lsend">Send</button></div></section><section id="chat"><div id="msgs"></div><div class="row"><input id="say" placeholder="Message everyone" style="flex:1"><button class="go" id="send">Send</button></div></section>
 </main>
 <p id="note" role="status" style="margin:0;padding:0 12px;font-size:13px"></p>
-<nav><button data-t="cam" class="sel">Camera</button><button data-t="feed">Feed</button><button data-t="stories">Stories</button><button data-t="live">Live</button><button data-t="chat">Chat</button></nav>
+<nav><button data-t="cam" class="sel">Camera</button><button data-t="feed">Feed</button><button data-t="stories">Stories</button><button data-t="live">Live</button><button data-t="chat">Chat</button><button data-t="creators">Creators</button></nav>
 <div id="login" style="position:fixed;inset:0;z-index:9;background:var(--bg);display:flex;flex-direction:column;justify-content:center;gap:10px;padding:24px"><h1>ZOTEEN</h1><small>Version 4</small><input id="nm" placeholder="Name (sign up only)" autocomplete="name"><input id="em" type="email" placeholder="Email"><input id="pw" type="password" placeholder="Password"><button class="go" id="in">Sign in</button><button id="up">Sign up</button><p id="lmsg" role="status"></p></div>
 <style>#login[hidden],#acct[hidden]{display:none!important}button:disabled{opacity:.5}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
