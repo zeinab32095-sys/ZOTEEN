@@ -191,9 +191,16 @@ catch(e){msg(explain(e),true)}busy(false)};
 $('in').onclick=()=>go(false);$('up').onclick=()=>go(true);
 $('out').onclick=async()=>{$('out').disabled=true;say('Signing out…');const{error}=await sb.auth.signOut({scope:'local'});if(error){$('out').disabled=false;say('Could not sign out: '+explain(error))}};
 let current;
-sb.auth.onAuthStateChange((event,session)=>setTimeout(()=>{const u=session?.user;
-if(u){$('who').textContent='Signed in as '+u.email;$('acct').hidden=false;$('pw').value='';if(current!==u.id){if(current)return location.reload();current=u.id;msg('Loading your ZOTEEN account…');try{liveInit(sb,u,session.access_token)}catch(e){say('Live setup unavailable: '+explain(e))}enter(u).then(()=>{if(box.hidden)msg('ZOTEEN loaded successfully.')}).catch(e=>msg('You are signed in, but ZOTEEN could not finish loading: '+explain(e),true))}}
-else if(current){sessionStorage.setItem('out','1');location.reload()}}));
+const handleSession=session=>{const u=session?.user;if(!u)return;
+$('who').textContent='Signed in as '+u.email;$('acct').hidden=false;$('pw').value='';
+if(current===u.id)return;
+if(current&&current!==u.id){location.reload();return}
+current=u.id;msg('Loading your ZOTEEN account…');
+try{liveInit(sb,u,session.access_token)}catch(e){say('Live setup unavailable: '+explain(e))}
+enter(u).then(()=>{if(box.hidden)msg('ZOTEEN loaded successfully.')}).catch(e=>msg('You are signed in, but ZOTEEN could not finish loading: '+explain(e),true))
+};
+sb.auth.onAuthStateChange((event,session)=>setTimeout(()=>{if(session)handleSession(session);else if(current){sessionStorage.setItem('out','1');location.reload()}},0));
+sb.auth.getSession().then(({data,error})=>{if(error){msg('Could not check your sign-in session: '+explain(error),true);return}if(data.session)handleSession(data.session);else msg('Please sign in to continue.')}).catch(e=>msg('Could not check your sign-in session: '+explain(e),true));
 if(sessionStorage.getItem('out')){sessionStorage.removeItem('out');msg('You have signed out.')}
 const ok=r=>{if(r.error)throw r.error;return r.data};
 async function enter(u){me=u.id;
