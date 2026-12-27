@@ -25,7 +25,7 @@ article{margin:0 0 16px;animation:in .3s}nav{display:flex;justify-content:space-
 .creator-card p{margin:5px 0 10px;font-size:14px}
 .creator-links{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
 .creator-links a{display:inline-block;padding:8px 12px;border-radius:99px;background:var(--bg);color:var(--ink);text-decoration:none;font-size:13px}
-.creator-note{font-size:12px;opacity:.8}.dump-strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:3px 0}.dump-strip img{width:min(82vw,360px);height:430px;object-fit:cover;border-radius:20px;flex:none;scroll-snap-align:center}.post-sound{width:100%;margin:8px 0}
+.creator-note{font-size:12px;opacity:.8}.creator-profile{display:flex;align-items:center;gap:10px}.creator-avatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--sun);font-weight:700}.tag-chip{font-size:12px;padding:7px 11px}.watch-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#000;margin-top:8px}.spotify-frame{width:100%;height:152px;border:0;border-radius:14px;margin-top:8px}.dump-strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:3px 0}.dump-strip img{width:min(82vw,360px);height:430px;object-fit:cover;border-radius:20px;flex:none;scroll-snap-align:center}.post-sound{width:100%;margin:8px 0}
 .creator-embed{width:100%;overflow:hidden;border-radius:16px;background:var(--bg);margin-top:10px}
 .creator-embed .tiktok-embed{margin:0 auto!important;max-width:100%!important;min-width:288px!important}
 </style>
@@ -40,12 +40,13 @@ article{margin:0 0 16px;animation:in .3s}nav{display:flex;justify-content:space-
 <div class="row"><input id="txt" placeholder="Type text, then tap the photo"><label class="b">Upload dump<input id="file" type="file" accept="image/*,video/*" multiple hidden></label><label class="b">Add sound<input id="sound-file" type="file" accept="audio/*" hidden></label></div>
 <div id="review"></div>
 </section>
-<section id="feed"></section><section id="stories"></section><section id="admin"><h2 style="font:600 17px Unbounded,sans-serif">Admin approvals</h2><p id="admin-status">Loading requests…</p><div id="pending-members"></div></section><section id="creators">
-  <h2 style="font:600 17px Unbounded,sans-serif">Creator fanpages</h2>
-  <p style="font-size:13px;margin-top:-4px">Fan-made pages sharing links to public creator content. These pages are not run by the creators.</p>
+<section id="feed"><h2 style="font:600 17px Unbounded,sans-serif">Your feed</h2><input id="feed-search" placeholder="Search posts or #hashtags" style="width:100%;box-sizing:border-box"><div id="trending-tags" class="row"></div><div id="feed-posts"></div></section><section id="stories"></section><section id="admin"><h2 style="font:600 17px Unbounded,sans-serif">Admin approvals</h2><p id="admin-status">Loading requests…</p><div id="pending-members"></div></section><section id="creators">
+  <h2 style="font:600 17px Unbounded,sans-serif">Watch · Creator accounts</h2>
+  <p style="font-size:13px;margin-top:-4px">Browse public creator videos and fan-curated accounts. These are not official creator-run ZOTEEN accounts.</p>
+  <div class="creator-card"><b>Find a creator</b><input id="watch-search" placeholder="Search creator accounts" style="width:100%;box-sizing:border-box;margin-top:8px"></div>
+  <div class="creator-card"><b>Spotify playlist</b><p>Paste a Spotify playlist link to open its official player here. Tracks play through Spotify; ZOTEEN does not copy or upload Spotify songs.</p><input id="spotify-link" placeholder="https://open.spotify.com/playlist/…" style="width:100%;box-sizing:border-box"><div class="row"><button id="spotify-open" class="go">Open playlist</button><a id="spotify-external" href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer">Open Spotify</a></div><div id="spotify-player"></div></div>
   <article class="creator-card">
-    <h3>Elli Belle Fanpage</h3>
-    <p>@lifewith.ellibelle · lifestyle videos</p>
+    <div class="creator-profile"><div class="creator-avatar">EB</div><div><h3>Elli Belle</h3><p>@lifewith.ellibelle · fan-curated account</p></div></div>
     <div class="creator-links">
       <a href="https://www.tiktok.com/@lifewith.ellibelle" target="_blank" rel="noopener noreferrer">Original TikTok</a>
     </div>
@@ -56,8 +57,7 @@ article{margin:0 0 16px;animation:in .3s}nav{display:flex;justify-content:space-
     </div>
   </article>
   <article class="creator-card">
-    <h3>Elli Belle Spam Account Fanpage</h3>
-    <p>@whoisellibelle · separate fanpage for Elli Belle's spam-account content</p>
+    <div class="creator-profile"><div class="creator-avatar">EB</div><div><h3>Elli Belle · Extra</h3><p>@whoisellibelle · fan-curated account</p></div></div>
     <div class="creator-links">
       <a href="https://www.tiktok.com/@whoisellibelle" target="_blank" rel="noopener noreferrer">TikTok</a>
     </div>
@@ -68,41 +68,38 @@ article{margin:0 0 16px;animation:in .3s}nav{display:flex;justify-content:space-
     </div>
   </article>
   <article class="creator-card">
-    <h3>Emma &amp; Georgia Fanpage</h3>
-    <p>@Emma_and_Georgia · Emma and Georgia's videos</p>
+    <div class="creator-profile"><div class="creator-avatar">E&amp;G</div><div><h3>Emma &amp; Georgia</h3><p>@Emma_and_Georgia · creator account preview</p></div></div>
+    <iframe class="watch-frame" src="https://www.youtube.com/embed/videoseries?list=UUz4yHVUr-h86dhA5nfq4HiQ" title="Emma and Georgia latest YouTube uploads" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
     <div class="creator-links">
       <a href="https://www.youtube.com/channel/UCz4yHVUr-h86dhA5nfq4HiQ" target="_blank" rel="noopener noreferrer">Original YouTube channel</a>
     </div>
   </article>
   <h2 style="font:600 17px Unbounded,sans-serif">Squishy creators</h2>
   <article class="creator-card">
-    <h3>FuFu Squishy Fanpage</h3>
-    <p>Squishy creations and ASMR</p>
+    <div class="creator-profile"><div class="creator-avatar">FF</div><div><h3>FuFu Squishy</h3><p>@fufusquishy · creator account preview</p></div></div>
     <div class="creator-links">
       <a href="https://www.youtube.com/@fufusquishy_blindbag" target="_blank" rel="noopener noreferrer">YouTube</a>
       <a href="https://www.tiktok.com/@fufusquishy" target="_blank" rel="noopener noreferrer">TikTok</a>
     </div>
   </article>
   <article class="creator-card">
-    <h3>Doctor Squish Fanpage</h3>
-    <p>Squishy hauls and squishy creations</p>
+    <div class="creator-profile"><div class="creator-avatar">DS</div><div><h3>Doctor Squish</h3><p>@DoctorSquish · creator account preview</p></div></div>
     <div class="creator-links">
       <a href="https://www.youtube.com/@DoctorSquish" target="_blank" rel="noopener noreferrer">YouTube</a>
     </div>
   </article>
   <article class="creator-card">
-    <h3>Infamous Butterfly Fanpage</h3>
-    <p>Squishmallow content</p>
+    <div class="creator-profile"><div class="creator-avatar">IB</div><div><h3>Infamous Butterfly</h3><p>Squishmallow creator account preview</p></div></div>
     <div class="creator-links">
       <a href="https://linktr.ee/theinfamousbutterfly" target="_blank" rel="noopener noreferrer">Creator links</a>
     </div>
   </article>
-  <p class="creator-note">TikTok profile previews are embedded from the original accounts and show recent public videos when TikTok allows embedding. YouTube, Instagram and Snapchat videos can also appear here using their official embeds when individual public video links are available. Nothing is downloaded or re-uploaded.</p>
+  <p class="creator-note">Only public content that the original platform allows to embed will play here. Some school networks block external video or music players; this page does not bypass school restrictions. Instagram and Snapchat need exact public post links for individual embeds.</p>
 </section>
 <section id="live"><p id="lstat">Connecting…</p><video id="lv" class="media" autoplay playsinline controls hidden></video><div class="row"><button class="go" id="golive">Go live</button><button id="watch" hidden>Watch</button><button id="stoplive" hidden>Stop</button><button id="heart">💖</button></div><div id="lchat"></div><div class="row"><input id="lsay" placeholder="Comment" style="flex:1"><button id="lsend">Send</button></div></section><section id="chat"><div id="msgs"></div><div class="row"><input id="say" placeholder="Message everyone" style="flex:1"><button class="go" id="send">Send</button></div></section>
 </main>
 <p id="note" role="status" style="margin:0;padding:0 12px;font-size:13px"></p>
-<nav><button data-t="cam" class="sel">Camera</button><button data-t="feed">Feed</button><button data-t="stories">Stories</button><button data-t="live">Live</button><button data-t="chat">Chat</button><button data-t="creators">Creators</button><button data-t="admin" id="admin-tab" hidden>Admin</button></nav>
+<nav><button data-t="cam" class="sel">Camera</button><button data-t="feed">Feed</button><button data-t="stories">Stories</button><button data-t="live">Live</button><button data-t="chat">Chat</button><button data-t="creators">Watch</button><button data-t="admin" id="admin-tab" hidden>Admin</button></nav>
 <div id="login" style="position:fixed;inset:0;z-index:9;background:var(--bg);display:flex;flex-direction:column;justify-content:center;gap:10px;padding:24px"><h1>ZOTEEN</h1><small>Version 4</small><input id="nm" placeholder="Name (sign up only)" autocomplete="name"><input id="em" type="email" placeholder="Email"><input id="pw" type="password" placeholder="Password"><button class="go" id="in">Sign in</button><button id="up">Sign up</button><p id="lmsg" role="status"></p></div>
 <style>#login[hidden],#acct[hidden]{display:none!important}button:disabled{opacity:.5}</style>
 <script async src="https://www.tiktok.com/embed.js"></script>
@@ -139,8 +136,11 @@ function streak(){const d=t=>new Date(t).toDateString(),days=new Set(posts.filte
 const seen=new IntersectionObserver(es=>es.forEach(e=>{const p=e.target.p;if(e.isIntersecting&&p.by!=me&&!p.seen.includes(me))change(p,{seen:[...p.seen,me]})}),{threshold:.6});
 async function render(){if(user){names=await user.profiles([...posts,...msgs].map(x=>x.by))}const who=i=>i==me?'You':names[i]?.name||'Someone';streak();
 const live=posts.filter(p=>p.kind!='feed'&&p.t>Date.now()-864e5);
-const card=p=>{const a=el('article',{p},el('b',{textContent:who(p.by)}),postMedia(p),...(p.soundUrl?[el('audio',{src:p.soundUrl,controls:true,className:'post-sound'})]:[]),el('div',{textContent:p.cap}),el('button',{textContent:'❤️ '+p.likes.length,onclick:()=>change(p,{likes:p.likes.includes(me)?p.likes.filter(i=>i!=me):[...p.likes,me]})}),el('small',{textContent:p.by==me?' Seen by: '+(p.seen.map(who).join(', ')||'no one yet'):''}));seen.observe(a);return a},fill=(i,l,none)=>$(i).replaceChildren(...(l.length?l.map(card):[el('p',{textContent:none})]));fill('stories',live,'No stories yet. Post one from the camera.');fill('feed',posts.filter(p=>p.kind=='feed'),'No posts yet. Add one from the camera.');
+const card=p=>{const a=el('article',{p},el('b',{textContent:who(p.by)}),postMedia(p),...(p.soundUrl?[el('audio',{src:p.soundUrl,controls:true,className:'post-sound'})]:[]),el('div',{textContent:p.cap}),el('button',{textContent:'❤️ '+p.likes.length,onclick:()=>change(p,{likes:p.likes.includes(me)?p.likes.filter(i=>i!=me):[...p.likes,me]})}),el('small',{textContent:p.by==me?' Seen by: '+(p.seen.map(who).join(', ')||'no one yet'):''}));seen.observe(a);return a},fill=(i,l,none)=>$(i).replaceChildren(...(l.length?l.map(card):[el('p',{textContent:none})]));fill('stories',live,'No stories yet. Post one from the camera.');const term=($('feed-search')?.value||'').trim().toLowerCase();const feedPosts=posts.filter(p=>p.kind=='feed'&&(!term||String(p.cap||'').toLowerCase().includes(term)));fill('feed-posts',feedPosts,'No matching posts yet. Add one from the camera or clear your search.');const counts={};posts.forEach(p=>(String(p.cap||'').match(/#[\w]+/g)||[]).forEach(tag=>counts[tag.toLowerCase()]=(counts[tag.toLowerCase()]||0)+1));$('trending-tags').replaceChildren(...Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([tag,n])=>el('button',{className:'tag-chip',textContent:tag+' · '+n,onclick:()=>{$('feed-search').value=tag;render()}})));
 $('msgs').replaceChildren(...[...msgs].reverse().map(m=>el('div',{className:'msg'},el('b',{textContent:who(m.by)+' '}),m.text)))}
+$('feed-search').oninput=()=>render();
+$('watch-search').oninput=()=>{const q=$('watch-search').value.toLowerCase();document.querySelectorAll('#creators .creator-card').forEach(card=>{if(card.querySelector('.creator-profile'))card.hidden=!card.textContent.toLowerCase().includes(q)})};
+$('spotify-open').onclick=()=>{const raw=$('spotify-link').value.trim();const m=raw.match(/open\.spotify\.com\/(?:embed\/)?playlist\/([A-Za-z0-9]+)/);if(!m)return say('Paste a valid Spotify playlist link.');const id=m[1];$('spotify-player').replaceChildren(el('iframe',{className:'spotify-frame',src:'https://open.spotify.com/embed/playlist/'+id+'?utm_source=generator',title:'Spotify playlist player',allow:'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture',loading:'lazy'}));$('spotify-external').href='https://open.spotify.com/playlist/'+id;say('Spotify playlist opened. Playback is provided by Spotify.')};
 $('send').onclick=async()=>{const text=$('say').value.trim();if(!text)return;const m={by:me,t:Date.now(),text};try{if(db)await db.insertMessage(m);else{msgs.unshift(m);render()}$('say').value=''}catch(e){say('Message not sent.')}};
 paint();start();render();
 function liveInit(sb,u,token){
