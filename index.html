@@ -26,6 +26,8 @@ article{margin:0 0 16px;animation:in .3s}nav{display:flex;justify-content:space-
 .creator-links{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
 .creator-links a{display:inline-block;padding:8px 12px;border-radius:99px;background:var(--bg);color:var(--ink);text-decoration:none;font-size:13px}
 .creator-note{font-size:12px;opacity:.8}
+.creator-embed{width:100%;overflow:hidden;border-radius:16px;background:var(--bg);margin-top:10px}
+.creator-embed .tiktok-embed{margin:0 auto!important;max-width:100%!important;min-width:288px!important}
 </style>
 <header><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#ff6fae"/><path d="M17 4c1 6 9 9 9 15a10 10 0 01-20 0c0-4 2-6 4-8 0 3 1 4 3 5-1-5 1-9 4-12z" fill="#ffe89a"/><circle cx="16" cy="21" r="4.5" fill="#14a3a1"/></svg>ZOTEEN<span id="streak">🔥 0</span></header>
 <div id="acct" class="row" hidden style="padding:0 12px;flex:none"><small id="who" style="flex:1;overflow:hidden;text-overflow:ellipsis"></small><button id="out">Sign out</button></div>
@@ -46,7 +48,11 @@ article{margin:0 0 16px;animation:in .3s}nav{display:flex;justify-content:space-
     <p>@lifewith.ellibelle · lifestyle videos</p>
     <div class="creator-links">
       <a href="https://www.tiktok.com/@lifewith.ellibelle" target="_blank" rel="noopener noreferrer">Original TikTok</a>
-      <a href="https://www.tiktok.com/@whoisellibelle" target="_blank" rel="noopener noreferrer">@whoisellibelle</a>
+    </div>
+    <div class="creator-embed">
+      <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@lifewith.ellibelle" data-unique-id="lifewith.ellibelle" data-embed-type="creator" style="max-width:100%;min-width:288px">
+        <section><a target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@lifewith.ellibelle">@lifewith.ellibelle</a></section>
+      </blockquote>
     </div>
   </article>
   <article class="creator-card">
@@ -54,6 +60,11 @@ article{margin:0 0 16px;animation:in .3s}nav{display:flex;justify-content:space-
     <p>@whoisellibelle · separate fanpage for Elli Belle's spam-account content</p>
     <div class="creator-links">
       <a href="https://www.tiktok.com/@whoisellibelle" target="_blank" rel="noopener noreferrer">TikTok</a>
+    </div>
+    <div class="creator-embed">
+      <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@whoisellibelle" data-unique-id="whoisellibelle" data-embed-type="creator" style="max-width:100%;min-width:288px">
+        <section><a target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@whoisellibelle">@whoisellibelle</a></section>
+      </blockquote>
     </div>
   </article>
   <article class="creator-card">
@@ -86,7 +97,7 @@ article{margin:0 0 16px;animation:in .3s}nav{display:flex;justify-content:space-
       <a href="https://linktr.ee/theinfamousbutterfly" target="_blank" rel="noopener noreferrer">Creator links</a>
     </div>
   </article>
-  <p class="creator-note">Videos are opened from their original platforms, not copied or re-uploaded. Individual video embeds can be added after the exact video links are checked.</p>
+  <p class="creator-note">TikTok profile previews are embedded from the original accounts and show recent public videos when TikTok allows embedding. YouTube, Instagram and Snapchat videos can also appear here using their official embeds when individual public video links are available. Nothing is downloaded or re-uploaded.</p>
 </section>
 <section id="live"><p id="lstat">Connecting…</p><video id="lv" class="media" autoplay playsinline controls hidden></video><div class="row"><button class="go" id="golive">Go live</button><button id="watch" hidden>Watch</button><button id="stoplive" hidden>Stop</button><button id="heart">💖</button></div><div id="lchat"></div><div class="row"><input id="lsay" placeholder="Comment" style="flex:1"><button id="lsend">Send</button></div></section><section id="chat"><div id="msgs"></div><div class="row"><input id="say" placeholder="Message everyone" style="flex:1"><button class="go" id="send">Send</button></div></section>
 </main>
@@ -94,6 +105,7 @@ article{margin:0 0 16px;animation:in .3s}nav{display:flex;justify-content:space-
 <nav><button data-t="cam" class="sel">Camera</button><button data-t="feed">Feed</button><button data-t="stories">Stories</button><button data-t="live">Live</button><button data-t="chat">Chat</button><button data-t="creators">Creators</button></nav>
 <div id="login" style="position:fixed;inset:0;z-index:9;background:var(--bg);display:flex;flex-direction:column;justify-content:center;gap:10px;padding:24px"><h1>ZOTEEN</h1><small>Version 4</small><input id="nm" placeholder="Name (sign up only)" autocomplete="name"><input id="em" type="email" placeholder="Email"><input id="pw" type="password" placeholder="Password"><button class="go" id="in">Sign in</button><button id="up">Sign up</button><p id="lmsg" role="status"></p></div>
 <style>#login[hidden],#acct[hidden]{display:none!important}button:disabled{opacity:.5}</style>
+<script async src="https://www.tiktok.com/embed.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 const $=i=>document.getElementById(i),el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e},say=s=>$('note').textContent=s;
