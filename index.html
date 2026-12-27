@@ -207,11 +207,6 @@ async function enter(u){me=u.id;
 const adminResult=await sb.from('zoteen_admins').select('user_id').eq('user_id',me).maybeSingle();
 if(adminResult.error)throw adminResult.error;
 isAdmin=!!adminResult.data;
-const membershipResult=await sb.from('zoteen_memberships').select('status').eq('user_id',me).maybeSingle();
-if(membershipResult.error)throw membershipResult.error;
-let status=membershipResult.data?.status;
-if(!isAdmin&&!status){const ins=await sb.from('zoteen_memberships').upsert({user_id:me,status:'pending'},{onConflict:'user_id',ignoreDuplicates:true});if(ins.error)throw ins.error;const again=await sb.from('zoteen_memberships').select('status').eq('user_id',me).maybeSingle();if(again.error)throw again.error;status=again.data?.status}
-if(!isAdmin&&status!=='approved'){box.innerHTML='<h1>ZOTEEN</h1><h2>'+(status==='rejected'?'Membership not approved':'Waiting for approval')+'</h2><p>'+(status==='rejected'?'This account was not approved for ZOTEEN.':'Your account request has been sent to the ZOTEEN admin. You can sign in again after approval.')+'</p><button class="go" onclick="location.reload()">Refresh status</button><button onclick="document.getElementById(\'out\').click()">Sign out</button>';box.hidden=false;return}
 box.hidden=true;
 const prof=await sb.from('profiles').upsert({id:me,name:u.user_metadata.name||'Friend'});if(prof.error)say('Profile not saved. Check that setup.sql ran successfully.');
 if(isAdmin){$('admin-tab').hidden=false;loadPendingMembers()}
