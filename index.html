@@ -25,7 +25,7 @@ article{margin:0 0 16px;animation:in .3s}nav{display:flex;justify-content:space-
 .creator-card p{margin:5px 0 10px;font-size:14px}
 .creator-links{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
 .creator-links a{display:inline-block;padding:8px 12px;border-radius:99px;background:var(--bg);color:var(--ink);text-decoration:none;font-size:13px}
-.creator-note{font-size:12px;opacity:.8}
+.creator-note{font-size:12px;opacity:.8}.dump-strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:3px 0}.dump-strip img{width:min(82vw,360px);height:430px;object-fit:cover;border-radius:20px;flex:none;scroll-snap-align:center}.post-sound{width:100%;margin:8px 0}
 .creator-embed{width:100%;overflow:hidden;border-radius:16px;background:var(--bg);margin-top:10px}
 .creator-embed .tiktok-embed{margin:0 auto!important;max-width:100%!important;min-width:288px!important}
 </style>
@@ -37,7 +37,7 @@ article{margin:0 0 16px;animation:in .3s}nav{display:flex;justify-content:space-
 <div class="row" id="filters"></div>
 <div class="row" id="stickers"></div>
 <div class="row"><button id="shot" aria-label="Take photo"></button><button id="rec">Record</button><button id="flip">Flip</button><button id="torch">Flash</button><button id="draw">Draw</button><button id="undo">Undo</button></div>
-<div class="row"><input id="txt" placeholder="Type text, then tap the photo"><label class="b">Upload<input id="file" type="file" accept="image/*,video/*" hidden></label></div>
+<div class="row"><input id="txt" placeholder="Type text, then tap the photo"><label class="b">Upload dump<input id="file" type="file" accept="image/*,video/*" multiple hidden></label><label class="b">Add sound<input id="sound-file" type="file" accept="audio/*" hidden></label></div>
 <div id="review"></div>
 </section>
 <section id="feed"></section><section id="stories"></section><section id="admin"><h2 style="font:600 17px Unbounded,sans-serif">Admin approvals</h2><p id="admin-status">Loading requests…</p><div id="pending-members"></div></section><section id="creators">
@@ -109,7 +109,7 @@ article{margin:0 0 16px;animation:in .3s}nav{display:flex;justify-content:space-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 const $=i=>document.getElementById(i),el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e},say=s=>$('note').textContent=s;
-let db,user,assets,dl,me='me',posts=[],msgs=[],names={},isAdmin=false,stream,facing='user',filter='none',sticker='',drawing=false,marks=[],recorder,torch=false;
+let db,user,assets,dl,me='me',posts=[],msgs=[],names={},isAdmin=false,chosenSound=null,stream,facing='user',filter='none',sticker='',drawing=false,marks=[],recorder,torch=false;
 const cv=$('cv'),g=cv.getContext('2d'),video=el('video',{muted:true,playsInline:true});
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button,section').forEach(x=>x.classList.remove('sel','on'));b.classList.add('sel');$(b.dataset.t).classList.add('on')});
 function chips(box,list,pick){list.forEach(([n,v])=>{const b=el('button',{textContent:n,onclick:()=>{[...box.children].forEach(c=>c.classList.remove('sel'));b.classList.add('sel');pick(v)}});box.append(b)})}
@@ -126,18 +126,20 @@ $('flip').onclick=()=>{facing=facing=='user'?'environment':'user';start()};
 $('torch').onclick=async()=>{const t=stream?.getVideoTracks()[0];if(!t?.getCapabilities?.().torch)return say('This camera has no flash control.');torch=!torch;await t.applyConstraints({advanced:[{torch}]})};
 $('shot').onclick=()=>cv.toBlob(review,'image/jpeg',.85);
 $('rec').onclick=e=>{if(recorder?.state=='recording')return recorder.stop();try{const s=cv.captureStream(30);stream?.getAudioTracks().forEach(t=>s.addTrack(t));const parts=[];recorder=new MediaRecorder(s);recorder.ondataavailable=d=>parts.push(d.data);recorder.onstop=()=>{e.target.textContent='Record';review(new Blob(parts,{type:recorder.mimeType.split(';')[0]}))};recorder.start();e.target.textContent='Stop'}catch(x){say('Recording is not supported in this browser.')}};
-$('file').onchange=e=>e.target.files[0]&&review(e.target.files[0]);
+$('file').onchange=e=>e.target.files.length&&review([...e.target.files]);$('sound-file').onchange=e=>{chosenSound=e.target.files[0]||null;say(chosenSound?'Sound selected for your next post.':'Sound cleared.')};
 const media=(src,v)=>el(v?'video':'img',{src,className:'media',controls:true,playsInline:true,alt:'Post'});
-function review(blob){if(!blob)return;const v=blob.type.startsWith('video'),url=URL.createObjectURL(blob),cap=el('input',{placeholder:'Caption'});
-const mk=(label,kind)=>{const post=el('button',{className:'go',textContent:label,onclick:async()=>{post.disabled=true;try{const p={kind,by:me,t:Date.now(),video:v,cap:cap.value,seen:[],likes:[],url};if(db&&assets){p.url=(await assets.upload(blob)).url;await db.insertPost(p)}else{posts.unshift({...p,id:''+p.t});render()}$('review').replaceChildren();marks=[];say('Posted.')}catch(x){post.disabled=false;say('Could not post: '+(x.message||x.code))}}});return post};
-const save=el('button',{textContent:'Save',onclick:()=>dl?dl.save({filename:'zoteen.'+(v?blob.type.split('/')[1]:'jpg'),data:blob}).catch(()=>say('Not saved.')):say('Saving is unavailable here.')});
-$('review').replaceChildren(media(url,v),el('div',{className:'row'},cap,mk('Post story','story'),mk('Add to feed','feed'),save));$('review').scrollIntoView({behavior:'smooth'})}
+function postMedia(p){const urls=Array.isArray(p.urls)&&p.urls.length?p.urls:[p.url];if(p.video)return media(urls[0],true);if(urls.length===1)return media(urls[0],false);return el('div',{className:'dump-strip'},...urls.map(src=>el('img',{src,alt:'Photo in dump'})))}
+function review(input){const files=Array.isArray(input)?input:[input];if(!files.length||!files[0])return;const v=files.length===1&&files[0].type.startsWith('video');if(files.some(x=>x.type.startsWith('video'))&&!v)return say('A dump can contain multiple photos, or one video at a time.');if(files.some(x=>!x.type.startsWith('image/')&&!x.type.startsWith('video/')))return say('Choose image or video files.');const localUrls=files.map(x=>URL.createObjectURL(x)),cap=el('input',{placeholder:files.length>1?'Caption for your photo dump':'Caption'});
+const preview=files.length>1?el('div',{className:'dump-strip'},...localUrls.map(src=>el('img',{src,alt:'Dump preview'}))):media(localUrls[0],v);
+const mk=(label,kind)=>{const post=el('button',{className:'go',textContent:label,onclick:async()=>{post.disabled=true;try{const p={kind,by:me,t:Date.now(),video:v,cap:cap.value,seen:[],likes:[],url:localUrls[0],urls:localUrls,soundUrl:chosenSound?URL.createObjectURL(chosenSound):null};if(db&&assets){const uploaded=await Promise.all(files.map(b=>assets.upload(b)));p.urls=uploaded.map(x=>x.url);p.url=p.urls[0];if(chosenSound)p.soundUrl=(await assets.upload(chosenSound)).url}if(db&&assets)await db.insertPost(p);else{posts.unshift({...p,id:''+p.t});render()}$('review').replaceChildren();$('file').value='';$('sound-file').value='';chosenSound=null;marks=[];say('Posted.')}catch(x){post.disabled=false;say('Could not post: '+(x.message||x.code))}}});return post};
+const save=el('button',{textContent:'Save first item',onclick:()=>dl?dl.save({filename:'zoteen.'+(v?files[0].type.split('/')[1]:'jpg'),data:files[0]}).catch(()=>say('Not saved.')):say('Saving is unavailable here.')});
+$('review').replaceChildren(preview,...(chosenSound?[el('audio',{src:URL.createObjectURL(chosenSound),controls:true,className:'post-sound'})]:[]),el('div',{className:'row'},cap,mk('Post story','story'),mk('Add to feed','feed'),save));$('review').scrollIntoView({behavior:'smooth'})}
 const change=(p,o)=>db?db.react(p.id,Object.keys(o)[0]).catch(()=>say('Could not update.')):(Object.assign(p,o),render());
 function streak(){const d=t=>new Date(t).toDateString(),days=new Set(posts.filter(p=>p.by==me).map(p=>d(p.t)));let n=0,saved=-9,x=new Date();if(!days.has(d(x)))x.setDate(x.getDate()-1);for(let i=0;i<60;i++,x.setDate(x.getDate()-1)){if(days.has(d(x))){n++}else if(i-saved>7&&n)saved=i;else break}$('streak').textContent='🔥 '+n}
 const seen=new IntersectionObserver(es=>es.forEach(e=>{const p=e.target.p;if(e.isIntersecting&&p.by!=me&&!p.seen.includes(me))change(p,{seen:[...p.seen,me]})}),{threshold:.6});
 async function render(){if(user){names=await user.profiles([...posts,...msgs].map(x=>x.by))}const who=i=>i==me?'You':names[i]?.name||'Someone';streak();
 const live=posts.filter(p=>p.kind!='feed'&&p.t>Date.now()-864e5);
-const card=p=>{const a=el('article',{p},el('b',{textContent:who(p.by)}),media(p.url,p.video),el('div',{textContent:p.cap}),el('button',{textContent:'❤️ '+p.likes.length,onclick:()=>change(p,{likes:p.likes.includes(me)?p.likes.filter(i=>i!=me):[...p.likes,me]})}),el('small',{textContent:p.by==me?' Seen by: '+(p.seen.map(who).join(', ')||'no one yet'):''}));seen.observe(a);return a},fill=(i,l,none)=>$(i).replaceChildren(...(l.length?l.map(card):[el('p',{textContent:none})]));fill('stories',live,'No stories yet. Post one from the camera.');fill('feed',posts.filter(p=>p.kind=='feed'),'No posts yet. Add one from the camera.');
+const card=p=>{const a=el('article',{p},el('b',{textContent:who(p.by)}),postMedia(p),...(p.soundUrl?[el('audio',{src:p.soundUrl,controls:true,className:'post-sound'})]:[]),el('div',{textContent:p.cap}),el('button,{textContent:'❤️ '+p.likes.length,onclick:()=>change(p,{likes:p.likes.includes(me)?p.likes.filter(i=>i!=me):[...p.likes,me]})}),el('small',{textContent:p.by==me?' Seen by: '+(p.seen.map(who).join(', ')||'no one yet'):''}));seen.observe(a);return a},fill=(i,l,none)=>$(i).replaceChildren(...(l.length?l.map(card):[el('p',{textContent:none})]));fill('stories',live,'No stories yet. Post one from the camera.');fill('feed',posts.filter(p=>p.kind=='feed'),'No posts yet. Add one from the camera.');
 $('msgs').replaceChildren(...[...msgs].reverse().map(m=>el('div',{className:'msg'},el('b',{textContent:who(m.by)+' '}),m.text)))}
 $('send').onclick=async()=>{const text=$('say').value.trim();if(!text)return;const m={by:me,t:Date.now(),text};try{if(db)await db.insertMessage(m);else{msgs.unshift(m);render()}$('say').value=''}catch(e){say('Message not sent.')}};
 paint();start();render();
