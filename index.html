@@ -186,7 +186,7 @@ busy(true);msg(up?'Creating your account…':'Signing in…');
 try{const{data,error}=await(up?sb.auth.signUp({email,password,options:{data:{name},emailRedirectTo:location.origin+location.pathname}}):sb.auth.signInWithPassword({email,password}));
 if(error)msg(explain(error),true);
 else if(!data.session)msg('Almost done. Check your email for a confirmation link, then sign in. If you already have an account, just sign in.');
-else msg('Success. You are signed in.')}
+else{msg('Loading your ZOTEEN account…');handleSession(data.session)}}
 catch(e){msg(explain(e),true)}busy(false)};
 $('in').onclick=()=>go(false);$('up').onclick=()=>go(true);
 $('out').onclick=async()=>{$('out').disabled=true;say('Signing out…');const{error}=await sb.auth.signOut({scope:'local'});if(error){$('out').disabled=false;say('Could not sign out: '+explain(error))}};
