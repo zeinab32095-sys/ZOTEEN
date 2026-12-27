@@ -192,7 +192,7 @@ $('in').onclick=()=>go(false);$('up').onclick=()=>go(true);
 $('out').onclick=async()=>{$('out').disabled=true;say('Signing out…');const{error}=await sb.auth.signOut({scope:'local'});if(error){$('out').disabled=false;say('Could not sign out: '+explain(error))}};
 let current;
 sb.auth.onAuthStateChange((event,session)=>setTimeout(()=>{const u=session?.user;
-if(u){$('who').textContent='Signed in as '+u.email;$('acct').hidden=false;$('pw').value='';if(current!==u.id){if(current)return location.reload();current=u.id;liveInit(sb,u,session.access_token);enter(u).catch(e=>say('Signed in, but loading failed: '+explain(e)))}}
+if(u){$('who').textContent='Signed in as '+u.email;$('acct').hidden=false;$('pw').value='';if(current!==u.id){if(current)return location.reload();current=u.id;msg('Loading your ZOTEEN account…');try{liveInit(sb,u,session.access_token)}catch(e){say('Live setup unavailable: '+explain(e))}enter(u).then(()=>{if(box.hidden)msg('ZOTEEN loaded successfully.')}).catch(e=>msg('You are signed in, but ZOTEEN could not finish loading: '+explain(e),true))}}
 else if(current){sessionStorage.setItem('out','1');location.reload()}}));
 if(sessionStorage.getItem('out')){sessionStorage.removeItem('out');msg('You have signed out.')}
 const ok=r=>{if(r.error)throw r.error;return r.data};
